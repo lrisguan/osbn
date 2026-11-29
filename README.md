@@ -15,7 +15,7 @@ It is **not** a distro installer, and it does **not** touch your system configur
 
 | Layer | Tasks |
 | --- | --- |
-| **Toolchain** | Build & install **Neovim** from source; build **ble.sh**; install **Rust** (rustup); install **Starship**; set up **LazyVim** starter config. |
+| **Toolchain** | Build & install **Neovim** from source; build **ble.sh**; install **Rust** (rustup); install **Starship**; install **nodejs**; set up **LazyVim** starter config. |
 | **Desktop** | GNOME keybindings; install & enable a curated list of **GNOME Shell extensions** (AppIndicator, Dash-to-Dock, Blur-my-Shell, Rounded Window Corners, etc.); install **WhiteSur GTK** and **WhiteSur icon** themes. |
 | **Apps** | Download and install **QQ**, **WeChat**, **WPS** (x64 only), **Firefox**, **Thunderbird**, **Google Chrome**, and optionally **Feishu / Lark**. Firefox and Thunderbird are installed from the official tarballs into `/opt` so they can self-update. |
 | **Media** | Install **mpv** and apply a modern OSC (on-screen controller) with bundled fonts. |
@@ -78,6 +78,7 @@ os-brandnew/
 │   ├── 22-rust.sh           # install rustup toolchain
 │   ├── 23-starship.sh       # install Starship prompt
 │   ├── 24-lazyvim.sh        # clone LazyVim starter
+│   ├── 25-nodejs.sh         # install nodejs
 │   ├── 30-gnome-settings.sh # GNOME keybindings
 │   ├── 31-gnome-extensions.sh # install & enable GNOME Shell extensions
 │   ├── 40-theme-gtk.sh      # WhiteSur GTK theme

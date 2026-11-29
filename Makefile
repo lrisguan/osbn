@@ -34,7 +34,7 @@ preflight:
 
 # ========== toolchain ==========
 .PHONY: toolchain
-toolchain: $(STAMP)/neovim $(STAMP)/ble $(STAMP)/rust $(STAMP)/starship $(STAMP)/lazyvim
+toolchain: $(STAMP)/neovim $(STAMP)/ble $(STAMP)/rust $(STAMP)/starship $(STAMP)/lazyvim ${STAMP}/nodejs
 
 $(STAMP)/neovim:   scripts/20-neovim.sh   lib/common.sh | preflight
 	@$(RUN); touch $@
@@ -45,6 +45,8 @@ $(STAMP)/rust:     scripts/22-rust.sh     lib/common.sh | preflight
 $(STAMP)/starship: scripts/23-starship.sh lib/common.sh | preflight
 	@$(RUN); touch $@
 $(STAMP)/lazyvim:  scripts/24-lazyvim.sh  lib/common.sh | preflight
+	@$(RUN); touch $@
+$(STAMP)/nodejs:  scripts/25-nodejs.sh  lib/common.sh | preflight
 	@$(RUN); touch $@
 
 # ========== desktop ==========
@@ -90,7 +92,7 @@ distclean: clean
 help:
 	@echo "Usage: make [-jN] [target]"
 	@echo "  all           full setup (default)"
-	@echo "  toolchain     neovim / ble.sh / rust / starship / LazyVim"
+	@echo "  toolchain     neovim / ble.sh / rust / starship / LazyVim / nodejs"
 	@echo "  desktop       gnome settings / extensions / themes"
 	@echo "  apps          download + install apps + mpv"
 	@echo "  downloads     only download app packages"

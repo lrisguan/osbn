@@ -125,6 +125,15 @@ info "LazyVim configured"
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ## nodejs
+NVM_VERSION=$(curl --silent "https://api.github.com/repos/nvm-sh/nvm/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/"$NVM_VERSION"/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+if [[ "$ARCH_KEY" == "x64" ]]; then
+  nvm instal node x64
+elif [[ "$ARCH_KEY" == "aarch64" ]]; then
+  nvm install node arm64
+fi
 
 SHELL_VER=$(gnome-shell --version | awk '{print $3}')
 info "Current GNOME Shell version: $SHELL_VER"
