@@ -26,3 +26,7 @@ fi
 (cd "$DIR" && bash ./install.sh)
 gtk-update-icon-cache -q -t "${HOME}/.local/share/icons" 2>/dev/null || true
 info "WhiteSur icon theme installed"
+
+warn "setting icon theme"
+gsettings set org.gnome.desktop.interface icon-theme "WhiteSur-Light"
+info "icon theme set to success"
