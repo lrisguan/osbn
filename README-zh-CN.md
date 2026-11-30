@@ -16,7 +16,7 @@
 | 层面 | 任务 |
 | --- | --- |
 | **工具链** | 从源码编译安装 **Neovim**；编译 **ble.sh**；安装 **Rust**（rustup）；安装 **Starship**; 安装 **nodejs**；部署 **LazyVim** 起始配置。 |
-| **桌面** | 配置 GNOME 快捷键；安装并启用一批精选的 **GNOME Shell 扩展**（AppIndicator、Dash-to-Dock、Blur-my-Shell、圆角窗口等）；安装 **WhiteSur GTK** 与 **WhiteSur 图标**主题。 |
+| **桌面** | 配置 GNOME 快捷键；安装并启用一批精选的 **GNOME Shell 扩展**（AppIndicator、Dash-to-Dock、Blur-my-Shell、圆角窗口等）；安装 **WhiteSur GTK** 、**WhiteSur icon** 和 **Bibata cursor** 主题。 |
 | **应用** | 下载并安装 **QQ**、**微信**、**WPS**（仅 x64）、**Firefox**、**Thunderbird**、**Google Chrome**，可选安装 **飞书 / Lark**。Firefox 与 Thunderbird 使用官方 tar 包安装到 `/opt`，以便自行更新。 |
 | **输入法引擎** | 下载fcitx5、fcitx5-chinese-addons、fcitx5-rime和rime-ice词库 |
 | **影音** | 安装 **mpv**，并配置现代风格的 OSC（屏幕控制器）与配套字体。 |
@@ -84,6 +84,7 @@ os-brandnew/
 │   ├── 31-gnome-extensions.sh # 安装并启用 GNOME 扩展
 │   ├── 40-theme-gtk.sh      # WhiteSur GTK 主题
 │   ├── 41-theme-icon.sh     # WhiteSur 图标主题
+│   ├── 42-theme-cursor.sh   # Bibata 鼠标指针主题
 │   ├── 50-download-apps.sh  # 并行下载应用安装包
 │   ├── 60-install-apps.sh   # 串行安装（走包管理器）
 │   ├── 70-mpv.sh            # mpv + 现代 OSC 配置
