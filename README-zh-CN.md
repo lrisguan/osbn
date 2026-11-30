@@ -18,6 +18,7 @@
 | **工具链** | 从源码编译安装 **Neovim**；编译 **ble.sh**；安装 **Rust**（rustup）；安装 **Starship**; 安装 **nodejs**；部署 **LazyVim** 起始配置。 |
 | **桌面** | 配置 GNOME 快捷键；安装并启用一批精选的 **GNOME Shell 扩展**（AppIndicator、Dash-to-Dock、Blur-my-Shell、圆角窗口等）；安装 **WhiteSur GTK** 与 **WhiteSur 图标**主题。 |
 | **应用** | 下载并安装 **QQ**、**微信**、**WPS**（仅 x64）、**Firefox**、**Thunderbird**、**Google Chrome**，可选安装 **飞书 / Lark**。Firefox 与 Thunderbird 使用官方 tar 包安装到 `/opt`，以便自行更新。 |
+| **输入法引擎** | 下载fcitx5、fcitx5-chinese-addons、fcitx5-rime和rime-ice词库 |
 | **影音** | 安装 **mpv**，并配置现代风格的 OSC（屏幕控制器）与配套字体。 |
 | **清理** | 可选地删除已下载的安装包与临时构建目录。 |
 
@@ -86,6 +87,7 @@ os-brandnew/
 │   ├── 50-download-apps.sh  # 并行下载应用安装包
 │   ├── 60-install-apps.sh   # 串行安装（走包管理器）
 │   ├── 70-mpv.sh            # mpv + 现代 OSC 配置
+│   ├── 80-ime.sh            # 安装输入法引擎 
 │   └── 99-cleanup.sh        # 可选清理
 ├── .stamps/                 # 每个已完成任务一个文件（自动创建）
 └── logs/                    # 每个任务的日志（自动创建）
@@ -101,6 +103,7 @@ os-brandnew/
 | `apps` | 下载并安装全部应用，然后配置 mpv |
 | `downloads` | 只下载安装包，不安装 |
 | `install-apps` | 只安装已下载的安装包 |
+| `ime` | 下载安装 fcitx5、fcitx5-chinese-addons、fcitx5-rime、rime-ice词库 |
 | `clean` | 删除 `.stamps/` 与 `logs/`（**不会**卸载任何软件） |
 | `distclean` | 在 `clean` 基础上提示需手动删除的目录 |
 | `help` | 显示用法与选项 |

@@ -18,6 +18,7 @@ It is **not** a distro installer, and it does **not** touch your system configur
 | **Toolchain** | Build & install **Neovim** from source; build **ble.sh**; install **Rust** (rustup); install **Starship**; install **nodejs**; set up **LazyVim** starter config. |
 | **Desktop** | GNOME keybindings; install & enable a curated list of **GNOME Shell extensions** (AppIndicator, Dash-to-Dock, Blur-my-Shell, Rounded Window Corners, etc.); install **WhiteSur GTK** and **WhiteSur icon** themes. |
 | **Apps** | Download and install **QQ**, **WeChat**, **WPS** (x64 only), **Firefox**, **Thunderbird**, **Google Chrome**, and optionally **Feishu / Lark**. Firefox and Thunderbird are installed from the official tarballs into `/opt` so they can self-update. |
+| **ime** | download and install fcitx5 fcitx5-chinese-addons fcitx5-rime and rime-ice dictionary |
 | **Media** | Install **mpv** and apply a modern OSC (on-screen controller) with bundled fonts. |
 | **Cleanup** | Optionally remove downloaded packages and temporary build directories. |
 
@@ -86,6 +87,7 @@ os-brandnew/
 │   ├── 50-download-apps.sh  # parallel download of app packages
 │   ├── 60-install-apps.sh   # serial install via package manager
 │   ├── 70-mpv.sh            # mpv + modern OSC config
+│   ├── 80-ime.sh            # install input method engine
 │   └── 99-cleanup.sh        # optional cleanup
 ├── .stamps/                 # one file per completed task (auto-created)
 └── logs/                    # per-task logs (auto-created)
@@ -101,6 +103,7 @@ os-brandnew/
 | `apps` | Download + install all apps, then configure mpv |
 | `downloads` | Only download app packages (no install) |
 | `install-apps` | Only install previously downloaded packages |
+| `ime` | download and install fcitx5 fcitx5-chinese-addons fcitx5-rime and rime-ice dictionary |
 | `clean` | Remove `.stamps/` and `logs/` (does **not** uninstall anything) |
 | `distclean` | `clean` + print a reminder about manual removal |
 | `help` | Show usage and options |
