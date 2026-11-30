@@ -39,30 +39,56 @@ fi
 
 install_pkg() {
   local pkg="$1"
+  local -a pkgs
+  local is_file=0
+
   if [[ -f "$pkg" ]]; then
-    case "$PKG_MGR" in
-    apt) sudo apt install -y "$pkg" ;;
-    dnf) sudo dnf install -y "$pkg" ;;
-    pacman) sudo pacman -U --noconfirm "$pkg" ;;
-    zypper) sudo zypper install -y "$pkg" ;;
-    esac
+    is_file=1
+    pkgs=("$pkg")
   else
-    case "$PKG_MGR" in
-    apt) sudo apt install -y "$pkg" ;;
-    dnf) sudo dnf install -y "$pkg" ;;
-    pacman) sudo pacman -S --noconfirm "$pkg" ;;
-    zypper) sudo zypper install -y "$pkg" ;;
-    esac
+    read -ra pkgs <<<"$pkg"
   fi
+
+  (
+    flock -x 9
+    if ((is_file)); then
+      case "$PKG_MGR" in
+      apt) sudo apt install -y "${pkgs[@]}" ;;
+      dnf) sudo dnf install -y "${pkgs[@]}" ;;
+      pacman) sudo pacman -U --noconfirm "${pkgs[@]}" ;;
+      zypper) sudo zypper install -y "${pkgs[@]}" ;;
+      esac
+    else
+      case "$PKG_MGR" in
+      apt) sudo apt install -y "${pkgs[@]}" ;;
+      dnf) sudo dnf install -y "${pkgs[@]}" ;;
+      pacman) sudo pacman -S --noconfirm "${pkgs[@]}" ;;
+      zypper) sudo zypper install -y "${pkgs[@]}" ;;
+      esac
+    fi
+  ) 9>"/tmp/osbn-pkg.lock"
 }
 
 remove_pkg() {
-  case "$PKG_MGR" in
-  apt) sudo apt remove -y "$@" ;;
-  dnf) sudo dnf remove -y "$@" ;;
-  pacman) sudo pacman -R --noconfirm "$@" ;;
-  zypper) sudo zypper remove -y "$@" ;;
-  esac
+  local -a pkgs=()
+  local arg
+
+  for arg in "$@"; do
+    read -ra _split <<<"$arg"
+    pkgs+=("${_split[@]}")
+  done
+
+  [[ ${#pkgs[@]} -eq 0 ]] && return 0
+
+  (
+    flock -x 9
+    case "$PKG_MGR" in
+    apt) sudo apt remove -y "${pkgs[@]}" ;;
+    dnf) sudo dnf remove -y "${pkgs[@]}" ;;
+    pacman) sudo pacman -R --noconfirm "${pkgs[@]}" ;;
+    zypper) sudo zypper remove -y "${pkgs[@]}" ;;
+    esac
+  ) 9>"/tmp/osbn-pkg.lock"
 }
 
 . /etc/os-release
