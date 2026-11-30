@@ -24,7 +24,8 @@ warn "cleanup intermediate files"
 for dir in \
   "${HOME}/tools/neovim" \
   "${HOME}/tools/WhiteSur-gtk-theme" \
-  "${HOME}/tools/WhiteSur-icon-theme"; do
+  "${HOME}/tools/WhiteSur-icon-theme" \
+  "${HOME}"/tools/Bibata-*; do
   if [[ -d "$dir" ]]; then
     info "removing $dir"
     rm -rf "$dir"
@@ -38,7 +39,9 @@ for f in \
   "${DL_DIR}/wps-linux-${ARCH}.${PKG_TYPE}" \
   "${DL_DIR}/Feishu-linux_${ARCH}.${PKG_TYPE}" \
   "${DL_DIR}/firefox.tar.xz" \
-  "${DL_DIR}/thunderbird.tar.xz"; do
+  "${DL_DIR}/thunderbird.tar.xz" \
+  "${DL_DIR}/Bibata-Modern-Ice.tar.xz" \
+  "${DL_DIR}/rime-ice-dict.zip"; do
   if [[ -f "$f" ]]; then
     info "removing $f"
     rm -f "$f"
