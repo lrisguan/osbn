@@ -25,3 +25,6 @@ fi
 
 (cd "$DIR" && bash ./install.sh -l)
 info "WhiteSur GTK theme installed"
+warn "setting GTK theme"
+gsettings set org.gnome.desktop.interface gtk-theme "WhiteSur-Light"
+info "GTK theme set to WhiteSur-Light success"
