@@ -51,7 +51,7 @@ $(STAMP)/nodejs:  scripts/25-nodejs.sh  lib/common.sh | preflight
 
 # ========== desktop ==========
 .PHONY: desktop
-desktop: $(STAMP)/gnome-settings $(STAMP)/gnome-extensions $(STAMP)/theme-gtk $(STAMP)/theme-icon
+desktop: $(STAMP)/gnome-settings $(STAMP)/gnome-extensions $(STAMP)/theme-gtk $(STAMP)/theme-icon $(STAMP)/theme-cursor
 
 $(STAMP)/gnome-settings:   scripts/30-gnome-settings.sh   lib/common.sh | preflight
 	@$(RUN); touch $@
@@ -61,6 +61,8 @@ $(STAMP)/theme-gtk:        scripts/40-theme-gtk.sh        lib/common.sh | prefli
 	@$(RUN); touch $@
 # Icon depends on gtk; run serially to avoid concurrent GTK config modification
 $(STAMP)/theme-icon:       scripts/41-theme-icon.sh       lib/common.sh $(STAMP)/theme-gtk | preflight
+	@$(RUN); touch $@
+$(STAMP)/theme-cursor:     scripts/42-theme-cursor.sh     lib/common.sh $(STAMP)/theme-gtk | preflight
 	@$(RUN); touch $@
 
 # ========== apps ==========
