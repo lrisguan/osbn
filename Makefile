@@ -78,9 +78,15 @@ $(STAMP)/install-apps: scripts/60-install-apps.sh  lib/common.sh $(STAMP)/downlo
 $(STAMP)/mpv:          scripts/70-mpv.sh           lib/common.sh $(STAMP)/install-apps | preflight
 	@$(RUN); touch $@
 
+# ========== ime ========
+.PHONY: ime
+ime: $(STAMP)/ime
+$(STAMP)/ime:          scripts/80-ime.sh           lib/common.sh | preflight
+	@$(RUN); touch $@
+
 # ========== top ==========
 .PHONY: all clean distclean help
-all: toolchain desktop apps
+all: toolchain desktop apps ime
 
 clean:
 	rm -rf $(STAMP) $(LOG)
@@ -95,6 +101,7 @@ help:
 	@echo "  toolchain     neovim / ble.sh / rust / starship / LazyVim / nodejs"
 	@echo "  desktop       gnome settings / extensions / themes"
 	@echo "  apps          download + install apps + mpv"
+	@echo "  ime           download and install fcitx5 fcitx5-chinese-addons fcitx5-rime and rime-ice dictionary"
 	@echo "  downloads     only download app packages"
 	@echo "  install-apps  only install downloaded packages"
 	@echo "  clean         remove stamps & logs"
