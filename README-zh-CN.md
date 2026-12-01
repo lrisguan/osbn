@@ -15,7 +15,7 @@
 
 | 层面 | 任务 |
 | --- | --- |
-| **工具链** | 从源码编译安装 **Neovim**；编译 **ble.sh**；安装 **Rust**（rustup）；安装 **Starship**; 安装 **nodejs**；部署 **LazyVim** 起始配置。 |
+| **工具链** | 从源码编译安装 **Neovim**；编译 **ble.sh**；安装 **Rust**（rustup）；安装 **Starship**; 安装 **nodejs**；安装 **miniforge** ; 部署 **LazyVim** 起始配置。 |
 | **桌面** | 配置 GNOME 快捷键；安装并启用一批精选的 **GNOME Shell 扩展**（AppIndicator、Dash-to-Dock、Blur-my-Shell、圆角窗口等）；安装 **WhiteSur GTK** 、**WhiteSur icon** 和 **Bibata cursor** 主题。 |
 | **应用** | 下载并安装 **QQ**、**微信**、**WPS**（仅 x64）、**Firefox**、**Thunderbird**、**Google Chrome**，可选安装 **飞书 / Lark**。Firefox 与 Thunderbird 使用官方 tar 包安装到 `/opt`，以便自行更新。 |
 | **输入法引擎** | 下载fcitx5、fcitx5-chinese-addons、fcitx5-rime和rime-ice词库 |
@@ -80,6 +80,7 @@ os-brandnew/
 │   ├── 23-starship.sh       # 安装 Starship 提示符
 │   ├── 24-lazyvim.sh        # 克隆 LazyVim starter
 │   ├── 25-nodejs.sh         # 安装 nodejs
+│   ├── 26-miniforge.sh          # 安装 miniforge
 │   ├── 30-gnome-settings.sh # GNOME 快捷键
 │   ├── 31-gnome-extensions.sh # 安装并启用 GNOME 扩展
 │   ├── 40-theme-gtk.sh      # WhiteSur GTK 主题
@@ -99,7 +100,7 @@ os-brandnew/
 | 目标 | 说明 |
 | --- | --- |
 | `all` | `toolchain` + `desktop` + `apps`（默认） |
-| `toolchain` | Neovim、ble.sh、Rust、Starship、LazyVim |
+| `toolchain` | Neovim、ble.sh、Rust、Starship、LazyVim, nodejs, miniforge |
 | `desktop` | GNOME 设置、扩展、GTK 与图标主题 |
 | `apps` | 下载并安装全部应用，然后配置 mpv |
 | `downloads` | 只下载安装包，不安装 |
@@ -126,7 +127,7 @@ rm .stamps/gnome-extensions && make desktop
 
 ## 并行处理说明
 
-- **默认并行**：彼此独立的任务（`neovim`、`ble.sh`、`rust`、`starship`、`lazyvim`）通过 `make -jN` 并发执行；每个编译步骤内部还会使用 `-j$(nproc)`。
+- **默认并行**：彼此独立的任务（`neovim`、`ble.sh`、`rust`、`starship`、`lazyvim`、`nodejs`、`miniforge`）通过 `make -jN` 并发执行；每个编译步骤内部还会使用 `-j$(nproc)`。
 - **并行下载**：所有应用安装包在 `50-download-apps.sh` 内并发下载。
 - **串行安装**：`60-install-apps.sh` 与 `70-mpv.sh` 串行执行，因为 `apt`/`dnf`/`pacman`/`zypper` 都有**全局锁**。此外，所有 `install_pkg` / `remove_pkg` 调用都包了 `flock`，即便临时并行调用也安全。
 - **GNOME 扩展保持串行**：extensions.gnome.org 的 API 有限流，脚本在每次请求之间主动 `sleep`。

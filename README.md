@@ -15,7 +15,7 @@ It is **not** a distro installer, and it does **not** touch your system configur
 
 | Layer | Tasks |
 | --- | --- |
-| **Toolchain** | Build & install **Neovim** from source; build **ble.sh**; install **Rust** (rustup); install **Starship**; install **nodejs**; set up **LazyVim** starter config. |
+| **Toolchain** | Build & install **Neovim** from source; build **ble.sh**; install **Rust** (rustup); install **Starship**; install **nodejs**; install **miniforge** ; set up **LazyVim** starter config. |
 | **Desktop** | GNOME keybindings; install & enable a curated list of **GNOME Shell extensions** (AppIndicator, Dash-to-Dock, Blur-my-Shell, Rounded Window Corners, etc.); install **WhiteSur GTK**, **WhiteSur icon** and **Bibata cursor** themes. |
 | **Apps** | Download and install **QQ**, **WeChat**, **WPS** (x64 only), **Firefox**, **Thunderbird**, **Google Chrome**, and optionally **Feishu / Lark**. Firefox and Thunderbird are installed from the official tarballs into `/opt` so they can self-update. |
 | **ime** | download and install fcitx5 fcitx5-chinese-addons fcitx5-rime and rime-ice dictionary |
@@ -80,6 +80,7 @@ os-brandnew/
 │   ├── 23-starship.sh       # install Starship prompt
 │   ├── 24-lazyvim.sh        # clone LazyVim starter
 │   ├── 25-nodejs.sh         # install nodejs
+│   ├── 26-miniforge.sh          # install miniforge
 │   ├── 30-gnome-settings.sh # GNOME keybindings
 │   ├── 31-gnome-extensions.sh # install & enable GNOME Shell extensions
 │   ├── 40-theme-gtk.sh      # WhiteSur GTK theme
@@ -99,7 +100,7 @@ os-brandnew/
 | Target | Description |
 | --- | --- |
 | `all` | `toolchain` + `desktop` + `apps` (default) |
-| `toolchain` | Neovim, ble.sh, Rust, Starship, LazyVim |
+| `toolchain` | Neovim, ble.sh, Rust, Starship, LazyVim, nodejs, miniforge |
 | `desktop` | GNOME settings, extensions, GTK & icon themes |
 | `apps` | Download + install all apps, then configure mpv |
 | `downloads` | Only download app packages (no install) |
@@ -126,7 +127,7 @@ Options live in `config.mk` (or can be passed as environment variables):
 
 ## How parallel execution works
 
-- **Parallel by default**: independent tasks (`neovim`, `ble.sh`, `rust`, `starship`, `lazyvim`) run concurrently with `make -jN`. Each compiler step also uses `-j$(nproc)` internally.
+- **Parallel by default**: independent tasks (`neovim`, `ble.sh`, `rust`, `starship`, `lazyvim`, `nodejs`, `miniforge`) run concurrently with `make -jN`. Each compiler step also uses `-j$(nproc)` internally.
 - **Parallel downloads**: all application packages are fetched concurrently inside `50-download-apps.sh`.
 - **Serialized installs**: `60-install-apps.sh` and `70-mpv.sh` run serially because `apt`/`dnf`/`pacman`/`zypper` take a **global lock**. Additionally, every `install_pkg` / `remove_pkg` call is wrapped in `flock` so ad-hoc parallel invocations remain safe.
 - **GNOME extensions stay serial**: the extensions.gnome.org API rate-limits requests; the script deliberately sleeps between calls.
