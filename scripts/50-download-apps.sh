@@ -32,15 +32,57 @@ download_qq() {
     info "QQ pkg exists, skip"
     return 0
   }
-  local url
-  url=$(curl -s --fail https://im.qq.com/rainbow/linuxQQDownload |
-    grep -o 'params= {.*};' | sed -E 's/params= (.*);/\1/' |
-    jq -r ".${ARCH_KEY}DownloadUrl")
-  [[ -n "$url" && "$url" != "null" ]] || {
-    warn "QQ url parse failed"
+
+  # get raw url
+  local api="https://cdn-go.cn/qq-web/im.qq.com_new/latest/rainbow/pcConfig.json"
+  local raw_url
+  case "$ARCH_KEY" in
+  x64)
+    raw_url=$(curl -fsSL "$api" | jq -r '.Linux.x64DownloadUrl.'"${PKG_TYPE}")
+    ;;
+  aarch64)
+    raw_url=$(curl -fsSL "$api" | jq -r '.Linux.armDownloadUrl.'"${PKG_TYPE}")
+    ;;
+  *)
+    warn "unsupported arch for QQ: $ARCH_KEY"
+    return 1
+    ;;
+  esac
+
+  [[ -n "$raw_url" && "$raw_url" != "null" ]] || {
+    warn "QQ raw url parse failed"
     return 1
   }
-  curl -fSL -# "$url" -o "$QQ_PKG"
+  info "Got raw QQ url: $raw_url"
+
+  # get signature
+  local sign_response
+  sign_response=$(curl -s -X POST \
+    "https://im.qq.com/http2rpc/gotrpc/noauth/trpc.qqntv2.urlsign.UrlSign/GetSign" \
+    -H "Content-Type: application/json" \
+    -H "x-oidb: {\"uint32_command\":\"0x9b8e\",\"uint32_service_type\":1}" \
+    -H "Origin: https://im.qq.com" \
+    -H "Referer: https://im.qq.com/index/" \
+    -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0" \
+    --data "$(jq -cn --arg url "$raw_url" '{url:$url}')")
+
+  # splice signed url
+  local signed_url
+  signed_url=$(echo "$sign_response" | jq -r '.data.url')
+
+  if [[ -z "$signed_url" || "$signed_url" == "null" ]]; then
+    warn "QQ signature failed. Response: $sign_response"
+    return 1
+  fi
+  info "Signature acquired: $signed_url"
+
+  # download
+  curl -fSL -# "$signed_url" -o "$QQ_PKG" || {
+    warn "QQ download failed"
+    rm -f "$QQ_PKG"
+    return 1
+  }
+
   info "QQ downloaded"
 }
 
@@ -73,13 +115,37 @@ download_wps() {
     info "WPS pkg exists, skip"
     return 0
   }
-  local url
-  url=$(curl -s https://linux.wps.cn/ | grep -oP 'https://wps-linux.*?\.'"${PKG_TYPE}" | head -1)
-  [[ -n "$url" ]] || {
+
+  info "Fetching WPS base URL..."
+  local base_url
+  base_url=$(curl -s -A "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0" \
+    https://linux.wps.cn/ | grep -oP 'https://wps-linux.*?\.'"${PKG_TYPE}" | head -1)
+
+  if [[ -z "$base_url" ]]; then
     warn "WPS url parse failed"
     return 1
+  fi
+
+  local wps_secret="7f8faaaa468174dc1c9cd62e5f218a5b"
+  local timestamp
+  timestamp=$(date +%s)
+  local uri
+  uri=$(echo "$base_url" | sed -E 's#https://[^/]+##')
+  local md5hash
+  md5hash=$(printf '%s' "${wps_secret}${uri}${timestamp}" | md5sum | cut -d' ' -f1)
+
+  local signed_url="${base_url}?t=${timestamp}&k=${md5hash}"
+
+  info "Downloading WPS with signed URL..."
+  curl -fSL -# \
+    -A "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0" \
+    -e "https://www.wps.cn/" \
+    "$signed_url" -o "$WPS_PKG" || {
+    warn "WPS download failed"
+    rm -f "$WPS_PKG"
+    return 1
   }
-  curl -fSL -# "$url" -o "$WPS_PKG"
+
   info "WPS downloaded"
 }
 
