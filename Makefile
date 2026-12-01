@@ -34,7 +34,7 @@ preflight:
 
 # ========== toolchain ==========
 .PHONY: toolchain
-toolchain: $(STAMP)/neovim $(STAMP)/ble $(STAMP)/rust $(STAMP)/starship $(STAMP)/lazyvim ${STAMP}/nodejs
+toolchain: $(STAMP)/neovim $(STAMP)/ble $(STAMP)/rust $(STAMP)/starship $(STAMP)/lazyvim ${STAMP}/nodejs $(STAMP)/miniforge
 
 $(STAMP)/neovim:   scripts/20-neovim.sh   lib/common.sh | preflight
 	@$(RUN); touch $@
@@ -47,6 +47,8 @@ $(STAMP)/starship: scripts/23-starship.sh lib/common.sh | preflight
 $(STAMP)/lazyvim:  scripts/24-lazyvim.sh  lib/common.sh | preflight
 	@$(RUN); touch $@
 $(STAMP)/nodejs:  scripts/25-nodejs.sh  lib/common.sh | preflight
+	@$(RUN); touch $@
+$(STAMP)/miniforge:  scripts/26-miniforge.sh  lib/common.sh | preflight
 	@$(RUN); touch $@
 
 # ========== desktop ==========
@@ -100,7 +102,7 @@ distclean: clean
 help:
 	@echo "Usage: make [-jN] [target]"
 	@echo "  all           full setup (default)"
-	@echo "  toolchain     neovim / ble.sh / rust / starship / LazyVim / nodejs"
+	@echo "  toolchain     neovim / ble.sh / rust / starship / LazyVim / nodejs / miniforge"
 	@echo "  desktop       gnome settings / extensions / themes"
 	@echo "  apps          download + install apps + mpv"
 	@echo "  ime           download and install fcitx5 fcitx5-chinese-addons fcitx5-rime and rime-ice dictionary"

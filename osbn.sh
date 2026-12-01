@@ -161,6 +161,22 @@ elif [[ "$ARCH_KEY" == "aarch64" ]]; then
   nvm install node arm64
 fi
 
+## conda
+MINIFORGE_PKG="$HOME/Downloads/Miniforge3-Linux-$ARCH.sh"
+if [[ "$ARCH_KEY" == "x64" ]]; then
+  info "Downloading miniforge package"
+  curl -fSL -# https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh -o "$MINIFORGE_PKG"
+elif [[ "$ARCH_KEY" == "aarch64" ]]; then
+  info "Downloading miniforge package"
+  curl -fSL -# https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-aarch64.sh -o "$MINIFORGE_PKG"
+fi
+
+info "miniforge download success"
+
+(bash "$MINIFORGE_PKG")
+
+info "miniforge install success"
+
 SHELL_VER=$(gnome-shell --version | awk '{print $3}')
 info "Current GNOME Shell version: $SHELL_VER"
 
