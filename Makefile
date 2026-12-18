@@ -88,11 +88,18 @@ ime: $(STAMP)/ime
 $(STAMP)/ime:          scripts/80-ime.sh           lib/common.sh | preflight
 	@$(RUN); touch $@
 
+# ========== cleanup ==========
+.PHONY: cleanup
+cleanup:
+	@echo ">>> scripts/99-cleanup.sh"
+	@CLEANUP=$(CLEANUP) bash scripts/99-cleanup.sh
+
 # ========== top ==========
 .PHONY: all clean distclean help
 all: toolchain desktop apps ime
 
 clean:
+	@$(MAKE) --no-print-directory cleanup
 	rm -rf $(STAMP) $(LOG)
 
 distclean: clean
@@ -109,6 +116,7 @@ help:
 	@echo "  downloads     only download app packages"
 	@echo "  install-apps  only install downloaded packages"
 	@echo "  clean         remove stamps & logs"
+	@echo "  cleanup       remove downloaded packages and temporary build directories."
 	@echo ""
 	@echo "Options (in config.mk or env):"
 	@echo "  INSTALL_FEISHU=yes|no   (default: no)"
