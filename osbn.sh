@@ -425,7 +425,7 @@ Y | y)
   warn "removing $HOME/tools/WhiteSur-icon-theme/"
   rm -rf "$HOME/tools/WhiteSur-icon-theme/"
 
-  for PKG in "$QQ_PKG" "$WECHAT_PKG" "$WPS_PKG" "$FEISHU_PKG" "$FIREFOX_PKG" "$THUNDERBIRD_PKG"; do
+  for PKG in "$QQ_PKG" "$WECHAT_PKG" "$WPS_PKG" "$FEISHU_PKG" "$FIREFOX_PKG" "$THUNDERBIRD_PKG" "$MINIFORGE_PKG"; do
     warn "removing $PKG"
     rm -f "$PKG"
   done
