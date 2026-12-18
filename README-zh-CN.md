@@ -106,7 +106,8 @@ os-brandnew/
 | `downloads` | 只下载安装包，不安装 |
 | `install-apps` | 只安装已下载的安装包 |
 | `ime` | 下载安装 fcitx5、fcitx5-chinese-addons、fcitx5-rime、rime-ice词库 |
-| `clean` | 删除 `.stamps/` 与 `logs/`（**不会**卸载任何软件） |
+| `cleanup` | 可选地删除已下载的安装包与临时构建目录 |
+| `clean` | 在 `clenaup` 基础上删除 `.stamps/` 与 `logs/`（**不会**卸载任何软件） |
 | `distclean` | 在 `clean` 基础上提示需手动删除的目录 |
 | `help` | 显示用法与选项 |
 

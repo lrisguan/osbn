@@ -106,7 +106,8 @@ os-brandnew/
 | `downloads` | Only download app packages (no install) |
 | `install-apps` | Only install previously downloaded packages |
 | `ime` | download and install fcitx5 fcitx5-chinese-addons fcitx5-rime and rime-ice dictionary |
-| `clean` | Remove `.stamps/` and `logs/` (does **not** uninstall anything) |
+| `cleanup` | Optionally remove downloaded packages and temporary build directories |
+| `clean` | `clenaup` + Remove `.stamps/` and `logs/` (does **not** uninstall anything) |
 | `distclean` | `clean` + print a reminder about manual removal |
 | `help` | Show usage and options |
 
